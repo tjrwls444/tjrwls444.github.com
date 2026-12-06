@@ -1,1 +1,30 @@
-"use strict";export const copyText=async(e,o={})=>{const r=String(e??"").trim();if(!r)return{ok:!1,error:"INVALID_TEXT"};const t=o.clipboard??globalThis.navigator?.clipboard;if(!t?.writeText)return{ok:!1,error:"COPY_FAILED"};try{return await t.writeText(r),{ok:!0,value:r}}catch{return{ok:!1,error:"COPY_FAILED"}}};
+/**
+ * @typedef {{ ok: true, value: string }} CopyOk
+ * @typedef {{ ok: false, error: string }} CopyErr
+ * @typedef {CopyOk | CopyErr} CopyResult
+ * @typedef {{ clipboard?: { writeText: (text: string) => Promise<void> } }} CopyDeps
+ */
+
+/**
+ * @param {string} text
+ * @param {CopyDeps} [deps]
+ * @returns {Promise<CopyResult>}
+ */
+export const copyText = async (text, deps = {}) => {
+  const value = String(text ?? "").trim();
+  if (!value) {
+    return { ok: false, error: "INVALID_TEXT" };
+  }
+
+  const clipboard = deps.clipboard ?? globalThis.navigator?.clipboard;
+  if (!clipboard?.writeText) {
+    return { ok: false, error: "COPY_FAILED" };
+  }
+
+  try {
+    await clipboard.writeText(value);
+    return { ok: true, value };
+  } catch {
+    return { ok: false, error: "COPY_FAILED" };
+  }
+};

@@ -1,1 +1,84 @@
-"use strict";export const buildNaverMapsScriptUrl=a=>{const r=String(a??"").trim();return r?{ok:!0,url:`https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(r)}`}:{ok:!1,error:"MISSING_CLIENT_ID"}},loadNaverMapsScript=a=>{const r=buildNaverMapsScriptUrl(a);if(!r.ok)return Promise.resolve(r);if(globalThis.naver?.maps)return Promise.resolve({ok:!0});const n=document.querySelector("script[data-naver-maps]");return n?new Promise(e=>{n.addEventListener("load",()=>e({ok:!0}),{once:!0}),n.addEventListener("error",()=>e({ok:!1,error:"SCRIPT_LOAD_FAILED"}),{once:!0})}):new Promise(e=>{const o=document.createElement("script");o.src=r.url,o.async=!0,o.dataset.naverMaps="true",o.onload=()=>e({ok:!0}),o.onerror=()=>e({ok:!1,error:"SCRIPT_LOAD_FAILED"}),document.head.appendChild(o)})},createNaverWeddingMap=(a,r)=>{const t=globalThis.naver;if(!t?.maps)return{ok:!1,error:"MAPS_NOT_READY"};if(![r.lat,r.lng].every(s=>typeof s=="number"&&Number.isFinite(s)))return{ok:!1,error:"INVALID_COORDS"};const n=new t.maps.LatLng(r.lat,r.lng),e=new t.maps.Map(a,{center:n,zoom:16,scaleControl:!1,logoControl:!0,mapDataControl:!1}),o=new t.maps.Marker({position:n,map:e});return new t.maps.InfoWindow({content:`<div class="naver-map-info">${r.name}</div>`,borderWidth:0,backgroundColor:"transparent",disableAnchor:!1}).open(e,o),{ok:!0}};
+/**
+ * @param {string} clientId
+ * @returns {{ ok: true, url: string } | { ok: false, error: string }}
+ */
+export const buildNaverMapsScriptUrl = (clientId) => {
+  const id = String(clientId ?? "").trim();
+  if (!id) return { ok: false, error: "MISSING_CLIENT_ID" };
+
+  return {
+    ok: true,
+    url: `https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${encodeURIComponent(id)}`,
+  };
+};
+
+/**
+ * @param {string} clientId
+ * @returns {Promise<{ ok: true } | { ok: false, error: string }>}
+ */
+export const loadNaverMapsScript = (clientId) => {
+  const built = buildNaverMapsScriptUrl(clientId);
+  if (!built.ok) return Promise.resolve(built);
+
+  const maps = /** @type {any} */ (globalThis).naver?.maps;
+  if (maps) return Promise.resolve({ ok: true });
+
+  const existing = document.querySelector("script[data-naver-maps]");
+  if (existing) {
+    return new Promise((resolve) => {
+      existing.addEventListener("load", () => resolve({ ok: true }), { once: true });
+      existing.addEventListener(
+        "error",
+        () => resolve({ ok: false, error: "SCRIPT_LOAD_FAILED" }),
+        { once: true }
+      );
+    });
+  }
+
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = built.url;
+    script.async = true;
+    script.dataset.naverMaps = "true";
+    script.onload = () => resolve({ ok: true });
+    script.onerror = () => resolve({ ok: false, error: "SCRIPT_LOAD_FAILED" });
+    document.head.appendChild(script);
+  });
+};
+
+/**
+ * @param {HTMLElement} container
+ * @param {{ lat: number, lng: number, name: string }} venue
+ * @returns {{ ok: true } | { ok: false, error: string }}
+ */
+export const createNaverWeddingMap = (container, venue) => {
+  const naver = /** @type {any} */ (globalThis).naver;
+  if (!naver?.maps) return { ok: false, error: "MAPS_NOT_READY" };
+  if (![venue.lat, venue.lng].every((n) => typeof n === "number" && Number.isFinite(n))) {
+    return { ok: false, error: "INVALID_COORDS" };
+  }
+
+  const position = new naver.maps.LatLng(venue.lat, venue.lng);
+  const map = new naver.maps.Map(container, {
+    center: position,
+    zoom: 16,
+    scaleControl: false,
+    logoControl: true,
+    mapDataControl: false,
+  });
+
+  const marker = new naver.maps.Marker({
+    position,
+    map,
+  });
+
+  const info = new naver.maps.InfoWindow({
+    content: `<div class="naver-map-info">${venue.name}</div>`,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    disableAnchor: false,
+  });
+  info.open(map, marker);
+
+  return { ok: true };
+};

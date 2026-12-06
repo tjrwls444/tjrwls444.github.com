@@ -1,1 +1,36 @@
-"use strict";const M=1e3,e=6e4,r=36e5,E=864e5;export const calcCountdown=(o,s=new Date)=>{const t=Date.parse(o);if(Number.isNaN(t))return{ok:!1,error:"INVALID_DATE"};const _=t-s.getTime();return _<=0?{ok:!0,days:0,hours:0,minutes:0,seconds:0,isPast:!0}:{ok:!0,days:Math.floor(_/864e5),hours:Math.floor(_%864e5/36e5),minutes:Math.floor(_%36e5/6e4),seconds:Math.floor(_%6e4/1e3),isPast:!1}};
+/**
+ * @typedef {{ ok: true, days: number, hours: number, minutes: number, seconds: number, isPast: boolean }} CountdownOk
+ * @typedef {{ ok: false, error: string }} CountdownErr
+ * @typedef {CountdownOk | CountdownErr} CountdownResult
+ */
+
+const MS_PER_SECOND = 1000;
+const MS_PER_MINUTE = 60 * MS_PER_SECOND;
+const MS_PER_HOUR = 60 * MS_PER_MINUTE;
+const MS_PER_DAY = 24 * MS_PER_HOUR;
+
+/**
+ * @param {string} targetIso
+ * @param {Date} [now]
+ * @returns {CountdownResult}
+ */
+export const calcCountdown = (targetIso, now = new Date()) => {
+  const targetMs = Date.parse(targetIso);
+  if (Number.isNaN(targetMs)) {
+    return { ok: false, error: "INVALID_DATE" };
+  }
+
+  const diff = targetMs - now.getTime();
+  if (diff <= 0) {
+    return { ok: true, days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true };
+  }
+
+  return {
+    ok: true,
+    days: Math.floor(diff / MS_PER_DAY),
+    hours: Math.floor((diff % MS_PER_DAY) / MS_PER_HOUR),
+    minutes: Math.floor((diff % MS_PER_HOUR) / MS_PER_MINUTE),
+    seconds: Math.floor((diff % MS_PER_MINUTE) / MS_PER_SECOND),
+    isPast: false,
+  };
+};

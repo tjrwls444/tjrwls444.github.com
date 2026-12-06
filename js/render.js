@@ -1,1 +1,640 @@
-"use strict";import{WEDDING_CONFIG as r}from"./config.js";import{formatEnglishDate as f,formatKoreanDateTime as g}from"./lib/format-date.js";import{buildMonthGrid as y}from"./lib/calendar.js";import{calcCountdown as b}from"./lib/countdown.js";import{toTelHref as h}from"./lib/tel.js";import{buildStaticMapUrl as v}from"./lib/map-embed.js";import{formatAccountDetail as C,formatAccountTitle as E,resolveKakaoPayUrl as _}from"./lib/account.js";import{normalizeGallery as S}from"./lib/gallery.js";import{createNaverWeddingMap as N,loadNaverMapsScript as k}from"./lib/naver-map.js";const x=(e,t)=>{e&&(e.textContent=t)};export const bindText=(e,t,n)=>{e.querySelectorAll(`[data-bind="${t}"]`).forEach(a=>{x(a,n)})};const w=(e,t)=>{const n=document.createElement("div");n.className="couple-card__media couple-card__media--empty",n.textContent=t;const a=new Image;return a.alt=t,a.onload=()=>{n.classList.remove("couple-card__media--empty"),n.replaceChildren(a)},a.src=e,n},L=e=>{const t=g(r.ceremonyAt),n=t.ok?t.dateLine:"",a=t.ok?t.weekday:"",c=t.ok?t.timeLine:"",o=f(r.ceremonyAt);bindText(e,"introNames",`${r.groom.shortName} & ${r.bride.shortName}`),bindText(e,"introTagline",r.introTagline),bindText(e,"heroTagline",r.heroTagline),bindText(e,"heroCaption",r.heroCaption),bindText(e,"coverDateEn",o.ok?o.value:""),bindText(e,"groomName",r.groom.name),bindText(e,"brideName",r.bride.name),bindText(e,"coverDate",`${n} ${a}`.trim()),bindText(e,"venueName",r.venue.name),bindText(e,"venueAddress",r.venue.address),bindText(e,"greetingTitle",r.greetingTitle),bindText(e,"greeting",r.greeting),bindText(e,"groomParents",r.groom.parentsLabel),bindText(e,"brideParents",r.bride.parentsLabel),bindText(e,"quoteText",r.quote.text),bindText(e,"quoteSource",`\u2014 ${r.quote.source}`),bindText(e,"parentsIntro",r.parentsIntro),bindText(e,"groomParentsLabel",r.parents.groom.label),bindText(e,"groomParentsNames",r.parents.groom.names),bindText(e,"brideParentsLabel",r.parents.bride.label),bindText(e,"brideParentsNames",r.parents.bride.names),bindText(e,"calendarTitle",n||"\uC608\uC2DD\uC77C"),bindText(e,"weekday",a),bindText(e,"timeLine",c),bindText(e,"transportBus",r.transport.bus),bindText(e,"transportSubway",r.transport.subway),bindText(e,"transportCar",r.transport.car),bindText(e,"transportParking",r.transport.parking),bindText(e,"closing",r.closing)},M=e=>{const t={naverMapUrl:r.venue.naverMapUrl,kakaoMapUrl:r.venue.kakaoMapUrl,tmapUrl:r.venue.tmapUrl,liveUrl:r.liveUrl};e.querySelectorAll("[data-bind-href]").forEach(n=>{const a=n.getAttribute("data-bind-href"),c=a?t[a]:"";c?n.setAttribute("href",c):n.setAttribute("hidden","")})},q=async()=>{const e=String(r.venue.naverMapClientId??"").trim();if(e)return e;try{const t=await import("./secrets.js");return String(t.NAVER_MAP_CLIENT_ID??"").trim()}catch{return""}},m=(e,t)=>{const n=e.querySelector("[data-naver-map]"),a=e.querySelector("[data-map-static]"),c=e.querySelector("[data-map-fallback]");n instanceof HTMLElement&&(n.hidden=t!=="naver"),a instanceof HTMLElement&&(a.hidden=t!=="static"),c instanceof HTMLElement&&(c.hidden=t!=="fallback")},u=e=>{const t=e.querySelector("[data-map-image]");if(!(t instanceof HTMLImageElement)){m(e,"fallback");return}const n=c=>{t.onload=()=>m(e,"static"),t.onerror=()=>m(e,"fallback"),t.src=c};if(r.venue.mapImage){n(encodeURI(r.venue.mapImage));return}const a=v(r.venue.lat,r.venue.lng);if(!a.ok){m(e,"fallback");return}n(a.url)};export const mountWeddingMap=async e=>{const t=e.querySelector("[data-naver-map]"),n=await q();if(!n||!(t instanceof HTMLElement)){u(e);return}if(!(await k(n)).ok){u(e);return}m(e,"naver"),N(t,{lat:r.venue.lat,lng:r.venue.lng,name:r.venue.name}).ok||u(e)};const T=e=>{const t=document.createElement("div");t.className="contact-row";const n=document.createElement("span");n.className="contact-row__relation",n.textContent=e.relation;const a=document.createElement("span");a.className="contact-row__name",a.textContent=e.name;const c=h(e.phone);if(c.ok){const s=document.createElement("a");return s.className="contact-row__btn",s.href=c.href,s.textContent="\uC5F0\uB77D\uD558\uAE30",t.append(n,a,s),t}const o=document.createElement("span");return o.className="contact-row__btn contact-row__btn--disabled",o.textContent="\uBC88\uD638 \uC5C6\uC74C",t.append(n,a,o),t};export const renderContactModal=e=>{const t=document.querySelector("[data-contact-body]");if(!t)return;const n=r.contacts[e];if(!n){t.replaceChildren();return}const a=document.createElement("section");a.className="contact-side";const c=document.createElement("h3");c.className="contact-side__title",c.textContent=n.title;const o=document.createElement("div");o.className="contact-side__list",o.append(...n.people.map(T)),a.append(c,o),t.replaceChildren(a)};const A=e=>{const t=e.querySelector("[data-couple]");t&&t.replaceChildren(...[r.groom,r.bride].map(n=>{const a=document.createElement("article");a.className="couple-card";const c=document.createElement("p");c.className="couple-card__role",c.textContent=n.role;const o=document.createElement("h3");o.className="couple-card__name",o.textContent=n.name;const s=document.createElement("p");return s.className="couple-card__bio",s.textContent=n.bio,a.append(w(n.image,n.role),c,o,s),a}))},I=e=>{const t=e.querySelector("[data-stories]");t&&t.replaceChildren(...r.stories.map((n,a)=>{const c=document.createElement("article");c.className="story-item";const o=document.createElement("div");o.className="story-item__media story-item__media--empty",o.textContent=String(a+1).padStart(2,"0");const s=new Image;s.alt=n.title,s.onload=()=>{o.classList.remove("story-item__media--empty"),o.replaceChildren(s)},s.src=n.image;const l=document.createElement("h3");l.textContent=n.title;const i=document.createElement("p");return i.textContent=n.body,c.append(o,l,i),c}))},U=e=>{const t=e.querySelector("[data-interview]");t&&t.replaceChildren(...r.interview.map(n=>{const a=document.createElement("dl");a.className="interview-item";const c=document.createElement("dt");c.textContent=`Q. ${n.q}`;const o=document.createElement("dd");return o.textContent=n.a,a.append(c,o),a}))},H=e=>{const t=e.querySelector("[data-calendar]");if(!t)return;const n=y(r.ceremonyAt);if(!n.ok){t.replaceChildren();return}const a=["\uC77C","\uC6D4","\uD654","\uC218","\uBAA9","\uAE08","\uD1A0"].map(o=>{const s=document.createElement("div");return s.className="cal__head",s.textContent=o,s}),c=n.cells.map(o=>{const s=document.createElement("div");return s.className="cal__cell",o.inMonth||s.classList.add("cal__cell--muted"),o.isCeremony&&s.classList.add("cal__cell--ceremony"),s.textContent=String(o.day),s});t.replaceChildren(...a,...c)};export const renderGallery=(e,t=!1)=>{const n=e.querySelector("[data-gallery]"),a=e.querySelector("[data-action='gallery-more']");if(!n)return;const c=S(r.gallery),o=r.galleryPreviewCount;n.replaceChildren(...c.map((s,l)=>{const i=document.createElement("button");i.type="button",i.className="gallery-item",i.dataset.action="lightbox-open",i.dataset.index=String(l),!t&&l>=o&&i.classList.add("is-collapsed");const d=document.createElement("img");return d.alt=`\uAC24\uB7EC\uB9AC ${l+1}`,d.loading="lazy",d.decoding="async",d.src=s.thumb,d.onerror=()=>{i.classList.add("gallery-item--empty"),i.replaceChildren(),i.textContent=String(l+1).padStart(2,"0")},i.append(d),i})),a instanceof HTMLElement&&(a.hidden=t||c.length<=o)};const P=e=>{const t=document.createElement("div");t.className="account-actions";const n=document.createElement("button");n.type="button",n.className="account-copy",n.textContent="\uBCF5\uC0AC",n.dataset.action="copy-account",n.dataset.value=e.number,t.append(n);const a=_(e);if(!a.ok)return t;const c=document.createElement("a");return c.className="account-kakaopay",c.href=a.url,c.target="_blank",c.rel="noopener noreferrer",c.textContent="\uCE74\uCE74\uC624\uD398\uC774",t.append(c),t},p=(e,t)=>{const n=e.querySelector(`[data-accounts="${t}"]`);n&&n.replaceChildren(...r.accounts[t].map(a=>{const c=document.createElement("li"),o=document.createElement("div");o.className="account-meta";const s=document.createElement("strong");s.textContent=E(a);const l=document.createElement("span");return l.textContent=C(a),o.append(s,l),c.append(o,P(a)),c}))},D=e=>{const t=e.querySelector("[data-tab-list]"),n=e.querySelector("[data-tab-panels]");!t||!n||(t.replaceChildren(...r.infoTabs.map((a,c)=>{const o=document.createElement("button");return o.type="button",o.className=`tabs__tab${c===0?" is-active":""}`,o.dataset.action="tab",o.dataset.tab=a.id,o.setAttribute("role","tab"),o.textContent=a.label,o})),n.replaceChildren(...r.infoTabs.map((a,c)=>{const o=document.createElement("div");o.className="tabs__panel",o.dataset.panel=a.id,o.hidden=c!==0;const s=document.createElement("h3");s.textContent=a.title;const l=document.createElement("p");return l.textContent=a.body,o.append(s,l),o})))},$=e=>{const t=e.querySelector("[data-section-video]"),n=e.querySelector("[data-section-live]"),a=e.querySelector("[data-video]");if(t instanceof HTMLElement&&(t.hidden=!r.videoUrl),n instanceof HTMLElement&&(n.hidden=!r.liveUrl),a&&r.videoUrl){const c=document.createElement("iframe");c.src=r.videoUrl,c.title="\uC6E8\uB529 \uC601\uC0C1",c.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",c.allowFullscreen=!0,a.replaceChildren(c)}};export const tickCountdown=e=>{const t=b(r.ceremonyAt);t.ok&&(bindText(e,"cdDays",String(t.days)),bindText(e,"cdHours",String(t.hours)),bindText(e,"cdMinutes",String(t.minutes)),bindText(e,"cdSeconds",String(t.seconds)),bindText(e,"countdownNote",t.isPast?"\uC608\uC2DD\uC77C\uC774 \uC9C0\uB0AC\uC2B5\uB2C8\uB2E4.":"\uC608\uC2DD\uAE4C\uC9C0 \uB0A8\uC740 \uC2DC\uAC04"))},applyHeroImage=e=>{const t=document.querySelector("[data-hero-bg]"),n=document.querySelector("[data-hero-img]");return!(t instanceof HTMLElement)||!(n instanceof HTMLImageElement)||!e?Promise.resolve(!1):new Promise(a=>{n.onload=()=>{t.classList.add("has-photo"),a(!0)},n.onerror=()=>{t.classList.remove("has-photo"),n.removeAttribute("src"),a(!1)},n.alt="\uC6E8\uB529 \uBA54\uC778 \uC0AC\uC9C4",n.src=encodeURI(e)})},renderAll=async e=>(L(e),M(e),A(e),I(e),U(e),H(e),renderGallery(e,!1),p(e,"groom"),p(e,"bride"),D(e),$(e),tickCountdown(e),applyHeroImage(r.heroImage));
+import { WEDDING_CONFIG as config } from "./config.js";
+import { formatEnglishDate, formatKoreanDateTime } from "./lib/format-date.js";
+import { buildMonthGrid } from "./lib/calendar.js";
+import { calcCountdown } from "./lib/countdown.js";
+import { toTelHref } from "./lib/tel.js";
+import { buildStaticMapUrl } from "./lib/map-embed.js";
+import {
+  formatAccountDetail,
+  formatAccountTitle,
+  resolveKakaoPayUrl,
+} from "./lib/account.js";
+import { normalizeGallery } from "./lib/gallery.js";
+import {
+  createNaverWeddingMap,
+  loadNaverMapsScript,
+} from "./lib/naver-map.js";
+import {
+  canMountIntroTaglineSvg,
+  extractIntroTaglineSvgMarkup,
+  normalizeIntroTaglineAria,
+  resolveIntroTaglineSvgSrc,
+} from "./lib/intro-tagline.logic.js";
+import { prepIntroHandwriteBeforeReveal } from "./lib/intro-handwrite.js";
+
+/** @param {HTMLElement | null} el @param {string} text */
+const setText = (el, text) => {
+  if (el) el.textContent = text;
+};
+
+/** @param {ParentNode} root @param {string} key @param {string} value */
+export const bindText = (root, key, value) => {
+  root.querySelectorAll(`[data-bind="${key}"]`).forEach((el) => {
+    setText(/** @type {HTMLElement} */ (el), value);
+  });
+};
+
+/** @param {string} src @param {string} emptyLabel */
+const createMedia = (src, emptyLabel) => {
+  const media = document.createElement("div");
+  media.className = "couple-card__media couple-card__media--empty";
+  media.textContent = emptyLabel;
+
+  const img = new Image();
+  img.alt = emptyLabel;
+  img.onload = () => {
+    media.classList.remove("couple-card__media--empty");
+    media.replaceChildren(img);
+  };
+  img.src = src;
+  return media;
+};
+
+/** @param {ParentNode} root */
+const bindStatic = (root) => {
+  const formatted = formatKoreanDateTime(config.ceremonyAt);
+  const dateLine = formatted.ok ? formatted.dateLine : "";
+  const weekday = formatted.ok ? formatted.weekday : "";
+  const timeLine = formatted.ok ? formatted.timeLine : "";
+
+  const englishDate = formatEnglishDate(config.ceremonyAt);
+
+  bindText(
+    root,
+    "introNames",
+    `${config.groom.shortName} & ${config.bride.shortName}`
+  );
+  bindText(root, "introTagline", config.introTagline);
+  const taglineMount = root.querySelector("[data-intro-tagline-mount]");
+  if (taglineMount instanceof HTMLElement) {
+    taglineMount.setAttribute(
+      "aria-label",
+      normalizeIntroTaglineAria(config.introTagline)
+    );
+  }
+  bindText(root, "heroTagline", config.heroTagline);
+  bindText(root, "heroCaption", config.heroCaption);
+  bindText(root, "coverDateEn", englishDate.ok ? englishDate.value : "");
+  bindText(root, "groomName", config.groom.name);
+  bindText(root, "brideName", config.bride.name);
+  bindText(root, "coverDate", `${dateLine} ${weekday}`.trim());
+  bindText(root, "venueName", config.venue.name);
+  bindText(root, "venueAddress", config.venue.address);
+  bindText(root, "greetingTitle", config.greetingTitle);
+  bindText(root, "greeting", config.greeting);
+  bindText(root, "groomParents", config.groom.parentsLabel);
+  bindText(root, "brideParents", config.bride.parentsLabel);
+  bindText(root, "quoteText", config.quote.text);
+  bindText(root, "quoteSource", `— ${config.quote.source}`);
+  bindText(root, "parentsIntro", config.parentsIntro);
+  bindText(root, "groomParentsLabel", config.parents.groom.label);
+  bindText(root, "groomParentsNames", config.parents.groom.names);
+  bindText(root, "brideParentsLabel", config.parents.bride.label);
+  bindText(root, "brideParentsNames", config.parents.bride.names);
+  bindText(root, "calendarTitle", dateLine || "예식일");
+  bindText(root, "weekday", weekday);
+  bindText(root, "timeLine", timeLine);
+  bindText(root, "transportBus", config.transport.bus);
+  bindText(root, "transportSubway", config.transport.subway);
+  bindText(root, "transportCar", config.transport.car);
+  bindText(root, "transportParking", config.transport.parking);
+  bindText(root, "closing", config.closing);
+};
+
+/** @param {ParentNode} root */
+const bindLinks = (root) => {
+  const map = {
+    naverMapUrl: config.venue.naverMapUrl,
+    kakaoMapUrl: config.venue.kakaoMapUrl,
+    tmapUrl: config.venue.tmapUrl,
+    liveUrl: config.liveUrl,
+  };
+
+  root.querySelectorAll("[data-bind-href]").forEach((el) => {
+    const key = el.getAttribute("data-bind-href");
+    const href = key ? map[/** @type {keyof typeof map} */ (key)] : "";
+    if (href) el.setAttribute("href", href);
+    else el.setAttribute("hidden", "");
+  });
+};
+
+/** @returns {Promise<string>} */
+const resolveNaverClientId = async () => {
+  const fromConfig = String(config.venue.naverMapClientId ?? "").trim();
+  if (fromConfig) return fromConfig;
+
+  try {
+    const secrets = await import("./secrets.js");
+    return String(secrets.NAVER_MAP_CLIENT_ID ?? "").trim();
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * @param {ParentNode} root
+ * @param {"naver" | "static" | "fallback"} mode
+ */
+const setMapMode = (root, mode) => {
+  const naverEl = root.querySelector("[data-naver-map]");
+  const staticEl = root.querySelector("[data-map-static]");
+  const fallback = root.querySelector("[data-map-fallback]");
+
+  if (naverEl instanceof HTMLElement) naverEl.hidden = mode !== "naver";
+  if (staticEl instanceof HTMLElement) staticEl.hidden = mode !== "static";
+  if (fallback instanceof HTMLElement) fallback.hidden = mode !== "fallback";
+};
+
+/** @param {ParentNode} root */
+const showStaticMap = (root) => {
+  const image = root.querySelector("[data-map-image]");
+  if (!(image instanceof HTMLImageElement)) {
+    setMapMode(root, "fallback");
+    return;
+  }
+
+  const show = (src) => {
+    image.onload = () => setMapMode(root, "static");
+    image.onerror = () => setMapMode(root, "fallback");
+    image.src = src;
+  };
+
+  if (config.venue.mapImage) {
+    show(encodeURI(config.venue.mapImage));
+    return;
+  }
+
+  const staticMap = buildStaticMapUrl(config.venue.lat, config.venue.lng);
+  if (!staticMap.ok) {
+    setMapMode(root, "fallback");
+    return;
+  }
+
+  show(staticMap.url);
+};
+
+/** @param {ParentNode} root */
+export const mountWeddingMap = async (root) => {
+  const naverEl = root.querySelector("[data-naver-map]");
+  const clientId = await resolveNaverClientId();
+
+  if (!clientId || !(naverEl instanceof HTMLElement)) {
+    showStaticMap(root);
+    return;
+  }
+
+  const loaded = await loadNaverMapsScript(clientId);
+  if (!loaded.ok) {
+    showStaticMap(root);
+    return;
+  }
+
+  setMapMode(root, "naver");
+  const created = createNaverWeddingMap(naverEl, {
+    lat: config.venue.lat,
+    lng: config.venue.lng,
+    name: config.venue.name,
+  });
+
+  if (!created.ok) showStaticMap(root);
+};
+
+/**
+ * @param {{ relation: string, name: string, phone: string }} person
+ */
+const createContactRow = (person) => {
+  const row = document.createElement("div");
+  row.className = "contact-row";
+
+  const relation = document.createElement("span");
+  relation.className = "contact-row__relation";
+  relation.textContent = person.relation;
+
+  const name = document.createElement("span");
+  name.className = "contact-row__name";
+  name.textContent = person.name;
+
+  const tel = toTelHref(person.phone);
+  if (tel.ok) {
+    const link = document.createElement("a");
+    link.className = "contact-row__btn";
+    link.href = tel.href;
+    link.textContent = "연락하기";
+    row.append(relation, name, link);
+    return row;
+  }
+
+  const disabled = document.createElement("span");
+  disabled.className = "contact-row__btn contact-row__btn--disabled";
+  disabled.textContent = "번호 없음";
+  row.append(relation, name, disabled);
+  return row;
+};
+
+/**
+ * 선택한 측(신랑/신부)만 연락 모달에 그린다.
+ * @param {"groom" | "bride"} side
+ */
+export const renderContactModal = (side) => {
+  const body = document.querySelector("[data-contact-body]");
+  if (!body) return;
+
+  const group = config.contacts[side];
+  if (!group) {
+    body.replaceChildren();
+    return;
+  }
+
+  const section = document.createElement("section");
+  section.className = "contact-side";
+
+  const title = document.createElement("h3");
+  title.className = "contact-side__title";
+  title.textContent = group.title;
+
+  const list = document.createElement("div");
+  list.className = "contact-side__list";
+  list.append(...group.people.map(createContactRow));
+
+  section.append(title, list);
+  body.replaceChildren(section);
+};
+
+/** @param {ParentNode} root */
+const renderCouple = (root) => {
+  const host = root.querySelector("[data-couple]");
+  if (!host) return;
+
+  host.replaceChildren(
+    ...[config.groom, config.bride].map((person) => {
+      const card = document.createElement("article");
+      card.className = "couple-card";
+      const role = document.createElement("p");
+      role.className = "couple-card__role";
+      role.textContent = person.role;
+      const name = document.createElement("h3");
+      name.className = "couple-card__name";
+      name.textContent = person.name;
+      const bio = document.createElement("p");
+      bio.className = "couple-card__bio";
+      bio.textContent = person.bio;
+      card.append(createMedia(person.image, person.role), role, name, bio);
+      return card;
+    })
+  );
+};
+
+/** @param {ParentNode} root */
+const renderStories = (root) => {
+  const host = root.querySelector("[data-stories]");
+  if (!host) return;
+
+  host.replaceChildren(
+    ...config.stories.map((story, index) => {
+      const item = document.createElement("article");
+      item.className = "story-item";
+      const media = document.createElement("div");
+      media.className = "story-item__media story-item__media--empty";
+      media.textContent = String(index + 1).padStart(2, "0");
+      const img = new Image();
+      img.alt = story.title;
+      img.onload = () => {
+        media.classList.remove("story-item__media--empty");
+        media.replaceChildren(img);
+      };
+      img.src = story.image;
+      const title = document.createElement("h3");
+      title.textContent = story.title;
+      const body = document.createElement("p");
+      body.textContent = story.body;
+      item.append(media, title, body);
+      return item;
+    })
+  );
+};
+
+/** @param {ParentNode} root */
+const renderInterview = (root) => {
+  const host = root.querySelector("[data-interview]");
+  if (!host) return;
+
+  host.replaceChildren(
+    ...config.interview.map((item) => {
+      const dl = document.createElement("dl");
+      dl.className = "interview-item";
+      const dt = document.createElement("dt");
+      dt.textContent = `Q. ${item.q}`;
+      const dd = document.createElement("dd");
+      dd.textContent = item.a;
+      dl.append(dt, dd);
+      return dl;
+    })
+  );
+};
+
+/** @param {ParentNode} root */
+const renderCalendar = (root) => {
+  const host = root.querySelector("[data-calendar]");
+  if (!host) return;
+
+  const grid = buildMonthGrid(config.ceremonyAt);
+  if (!grid.ok) {
+    host.replaceChildren();
+    return;
+  }
+
+  const heads = ["일", "월", "화", "수", "목", "금", "토"].map((label) => {
+    const el = document.createElement("div");
+    el.className = "cal__head";
+    el.textContent = label;
+    return el;
+  });
+
+  const cells = grid.cells.map((cell) => {
+    const el = document.createElement("div");
+    el.className = "cal__cell";
+    if (!cell.inMonth) el.classList.add("cal__cell--muted");
+    if (cell.isCeremony) el.classList.add("cal__cell--ceremony");
+    el.textContent = String(cell.day);
+    return el;
+  });
+
+  host.replaceChildren(...heads, ...cells);
+};
+
+/**
+ * @param {ParentNode} root
+ * @param {boolean} expanded
+ */
+/**
+ * 갤러리 마크업만 구성 (이미지 src 는 넣지 않음 → 최초 로딩 영향 없음)
+ * @param {ParentNode} root
+ * @param {boolean} expanded
+ */
+export const renderGallery = (root, expanded = false) => {
+  const host = root.querySelector("[data-gallery]");
+  const moreBtn = root.querySelector("[data-action='gallery-more']");
+  if (!host) return;
+
+  const items = normalizeGallery(config.gallery);
+  const limit = config.galleryPreviewCount;
+  host.replaceChildren(
+    ...items.map((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-item gallery-item--empty";
+      btn.textContent = String(index + 1).padStart(2, "0");
+      btn.dataset.action = "lightbox-open";
+      btn.dataset.index = String(index);
+      btn.dataset.thumb = item.thumb;
+      if (!expanded && index >= limit) btn.classList.add("is-collapsed");
+      return btn;
+    })
+  );
+
+  if (moreBtn instanceof HTMLElement) {
+    moreBtn.hidden = expanded || items.length <= limit;
+  }
+};
+
+/**
+ * 캐시/프리페치된 thumb 를 DOM에 붙인다.
+ * @param {ParentNode} root
+ * @param {{ includeCollapsed?: boolean }} [options]
+ */
+export const hydrateGalleryThumbs = (root, options = {}) => {
+  const includeCollapsed = Boolean(options.includeCollapsed);
+  const host = root.querySelector("[data-gallery]");
+  if (!host) return;
+
+  host.querySelectorAll(".gallery-item").forEach((btn) => {
+    if (!(btn instanceof HTMLElement)) return;
+    if (!includeCollapsed && btn.classList.contains("is-collapsed")) return;
+    if (btn.querySelector("img")) return;
+
+    const thumb = btn.dataset.thumb;
+    if (!thumb) return;
+
+    const index = Number(btn.dataset.index ?? 0) + 1;
+    const img = document.createElement("img");
+    img.alt = `갤러리 ${index}`;
+    img.decoding = "async";
+    // DOM에 붙인 뒤 src 설정 (detached + lazy 면 로드 안 됨)
+    btn.replaceChildren(img);
+    img.onload = () => btn.classList.remove("gallery-item--empty");
+    img.onerror = () => {
+      btn.classList.add("gallery-item--empty");
+      btn.textContent = String(index).padStart(2, "0");
+    };
+    img.src = thumb;
+    if (img.complete && img.naturalWidth > 0) {
+      btn.classList.remove("gallery-item--empty");
+    }
+  });
+};
+
+/**
+ * @param {import("./lib/account.js").Account} account
+ * @returns {HTMLElement}
+ */
+const createAccountActions = (account) => {
+  const actions = document.createElement("div");
+  actions.className = "account-actions";
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "account-copy";
+  copyBtn.textContent = "복사";
+  copyBtn.dataset.action = "copy-account";
+  copyBtn.dataset.value = account.number;
+  actions.append(copyBtn);
+
+  const pay = resolveKakaoPayUrl(account);
+  if (!pay.ok) return actions;
+
+  const payLink = document.createElement("a");
+  payLink.className = "account-kakaopay";
+  payLink.href = pay.url;
+  payLink.target = "_blank";
+  payLink.rel = "noopener noreferrer";
+  payLink.textContent = "카카오페이";
+  actions.append(payLink);
+  return actions;
+};
+
+/**
+ * @param {ParentNode} root
+ * @param {"groom" | "bride"} side
+ */
+const renderAccounts = (root, side) => {
+  const list = root.querySelector(`[data-accounts="${side}"]`);
+  if (!list) return;
+
+  list.replaceChildren(
+    ...config.accounts[side].map((account) => {
+      const li = document.createElement("li");
+      const meta = document.createElement("div");
+      meta.className = "account-meta";
+      const title = document.createElement("strong");
+      title.textContent = formatAccountTitle(account);
+      const detail = document.createElement("span");
+      detail.textContent = formatAccountDetail(account);
+      meta.append(title, detail);
+      li.append(meta, createAccountActions(account));
+      return li;
+    })
+  );
+};
+
+/** @param {ParentNode} root */
+const renderTabs = (root) => {
+  const list = root.querySelector("[data-tab-list]");
+  const panels = root.querySelector("[data-tab-panels]");
+  if (!list || !panels) return;
+
+  list.replaceChildren(
+    ...config.infoTabs.map((tab, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `tabs__tab${index === 0 ? " is-active" : ""}`;
+      btn.dataset.action = "tab";
+      btn.dataset.tab = tab.id;
+      btn.setAttribute("role", "tab");
+      btn.textContent = tab.label;
+      return btn;
+    })
+  );
+
+  panels.replaceChildren(
+    ...config.infoTabs.map((tab, index) => {
+      const panel = document.createElement("div");
+      panel.className = "tabs__panel";
+      panel.dataset.panel = tab.id;
+      panel.hidden = index !== 0;
+      const title = document.createElement("h3");
+      title.textContent = tab.title;
+      const body = document.createElement("p");
+      body.textContent = tab.body;
+      panel.append(title, body);
+      return panel;
+    })
+  );
+};
+
+/** @param {ParentNode} root */
+const renderVideoLive = (root) => {
+  const videoSection = root.querySelector("[data-section-video]");
+  const liveSection = root.querySelector("[data-section-live]");
+  const videoHost = root.querySelector("[data-video]");
+
+  if (videoSection instanceof HTMLElement) {
+    videoSection.hidden = !config.videoUrl;
+  }
+  if (liveSection instanceof HTMLElement) {
+    liveSection.hidden = !config.liveUrl;
+  }
+
+  if (videoHost && config.videoUrl) {
+    const iframe = document.createElement("iframe");
+    iframe.src = config.videoUrl;
+    iframe.title = "웨딩 영상";
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    videoHost.replaceChildren(iframe);
+  }
+};
+
+/** @param {ParentNode} root */
+export const tickCountdown = (root) => {
+  const result = calcCountdown(config.ceremonyAt);
+  if (!result.ok) return;
+
+  bindText(root, "cdDays", String(result.days));
+  bindText(root, "cdHours", String(result.hours));
+  bindText(root, "cdMinutes", String(result.minutes));
+  bindText(root, "cdSeconds", String(result.seconds));
+  bindText(
+    root,
+    "countdownNote",
+    result.isPast ? "예식일이 지났습니다." : "예식까지 남은 시간"
+  );
+};
+
+/**
+ * @param {string} heroSrc
+ * @returns {Promise<boolean>} 사진 로드 성공 여부
+ */
+export const applyHeroImage = (heroSrc) => {
+  const media = document.querySelector("[data-hero-bg]");
+  const photo = document.querySelector("[data-hero-img]");
+  if (!(media instanceof HTMLElement) || !(photo instanceof HTMLImageElement)) {
+    return Promise.resolve(false);
+  }
+  if (!heroSrc) return Promise.resolve(false);
+
+  return new Promise((resolve) => {
+    photo.onload = () => {
+      media.classList.add("has-photo");
+      resolve(true);
+    };
+    photo.onerror = () => {
+      media.classList.remove("has-photo");
+      photo.removeAttribute("src");
+      resolve(false);
+    };
+    photo.alt = "웨딩 메인 사진";
+    photo.src = encodeURI(heroSrc);
+  });
+};
+
+/**
+ * introTagline SVG를 마운트 노드에 인라인 삽입한다.
+ * 실패 시 텍스트 폴백(`data-bind="introTagline"`)을 유지한다.
+ * @param {ParentNode} root
+ * @returns {Promise<boolean>}
+ */
+export const mountIntroTaglineSvg = async (root) => {
+  const mount = root.querySelector("[data-intro-tagline-mount]");
+  const src = resolveIntroTaglineSvgSrc(config);
+  if (
+    !(mount instanceof HTMLElement) ||
+    !canMountIntroTaglineSvg({ src, hasMount: true })
+  ) {
+    return false;
+  }
+
+  try {
+    const response = await fetch(src);
+    if (!response.ok) return false;
+    const markup = extractIntroTaglineSvgMarkup(await response.text());
+    if (!markup.ok) return false;
+    mount.replaceChildren();
+    mount.insertAdjacentHTML("afterbegin", markup.value);
+    prepIntroHandwriteBeforeReveal(mount);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * @param {ParentNode} root
+ * @returns {Promise<boolean>}
+ */
+export const renderAll = async (root) => {
+  bindStatic(root);
+  bindLinks(root);
+  renderCouple(root);
+  renderStories(root);
+  renderInterview(root);
+  renderCalendar(root);
+  renderGallery(root, false);
+  renderAccounts(root, "groom");
+  renderAccounts(root, "bride");
+  renderTabs(root);
+  renderVideoLive(root);
+  tickCountdown(root);
+  await mountIntroTaglineSvg(root);
+  return applyHeroImage(config.heroImage);
+};

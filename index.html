@@ -33,18 +33,40 @@
       name="twitter:image"
       content="https://wedding.honbabzone.com/images/og_1200x630.jpg"
     />
+    <!-- 첫 화면(인트로)에 바로 쓰는 폰트만 preload -->
+    <link
+      rel="preload"
+      href="/fonts/GowunBatang-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/MaruBuri-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/fonts.css" />
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body class="is-intro">
-    <div class="intro-veil" data-intro-veil aria-hidden="true">
+    <div class="intro-veil is-loading" data-intro-veil aria-hidden="true">
       <div class="intro-veil__door intro-veil__door--left" aria-hidden="true"></div>
       <div class="intro-veil__door intro-veil__door--right" aria-hidden="true"></div>
       <div class="intro-veil__mark">
         <span class="ornament ornament--mid" aria-hidden="true"></span>
         <div class="intro-veil__text">
           <span class="intro-veil__names" data-bind="introNames"></span>
-          <p class="intro-veil__tagline" data-bind="introTagline"></p>
+          <div
+            class="intro-veil__tagline"
+            data-intro-tagline-mount
+            role="img"
+            aria-label=""
+          >
+            <p class="intro-veil__tagline-fallback" data-bind="introTagline"></p>
+          </div>
         </div>
         <span class="ornament ornament--mid" aria-hidden="true"></span>
       </div>

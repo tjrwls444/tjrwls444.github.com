@@ -1,1 +1,39 @@
-"use strict";export const formatAccountTitle=r=>[r.relation,r.holder].map(t=>String(t??"").trim()).filter(Boolean).join(" "),formatAccountDetail=r=>`${String(r.bank??"").trim()} ${String(r.number??"").trim()}`.trim(),resolveKakaoPayUrl=r=>{const t=String(r.kakaoPayUrl??"").trim();return t?/^https?:\/\//i.test(t)?{ok:!0,url:t}:{ok:!1,error:"INVALID_KAKAOPAY_URL"}:{ok:!1,error:"MISSING_KAKAOPAY_URL"}};
+/**
+ * @typedef {{
+ *   bank: string,
+ *   holder: string,
+ *   number: string,
+ *   relation?: string,
+ *   kakaoPayUrl?: string
+ * }} Account
+ */
+
+/**
+ * @param {Account} account
+ * @returns {string}
+ */
+export const formatAccountTitle = (account) =>
+  [account.relation, account.holder]
+    .map((part) => String(part ?? "").trim())
+    .filter(Boolean)
+    .join(" ");
+
+/**
+ * @param {Account} account
+ * @returns {string}
+ */
+export const formatAccountDetail = (account) =>
+  `${String(account.bank ?? "").trim()} ${String(account.number ?? "").trim()}`.trim();
+
+/**
+ * @param {Account} account
+ * @returns {{ ok: true, url: string } | { ok: false, error: string }}
+ */
+export const resolveKakaoPayUrl = (account) => {
+  const url = String(account.kakaoPayUrl ?? "").trim();
+  if (!url) return { ok: false, error: "MISSING_KAKAOPAY_URL" };
+  if (!/^https?:\/\//i.test(url)) {
+    return { ok: false, error: "INVALID_KAKAOPAY_URL" };
+  }
+  return { ok: true, url };
+};

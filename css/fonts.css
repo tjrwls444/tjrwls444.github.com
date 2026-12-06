@@ -1,1 +1,37 @@
-@font-face{font-family:Gowun Batang;src:url(/fonts/GowunBatang-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Gowun Batang;src:url(/fonts/GowunBatang-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:Pretendard;src:url(/fonts/Pretendard-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:Pretendard;src:url(/fonts/Pretendard-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}@font-face{font-family:Pretendard;src:url(/fonts/Pretendard-Bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:MaruBuri;src:url(/fonts/MaruBuri-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/*
+ * 웹폰트 (셀프 호스팅)
+ *
+ * 우선순위 / 초기 로드:
+ *  1) Gowun Batang Regular — 인트로·제목 (preload)
+ *  2) MaruBuri Regular     — 인트로 문구·포인트 (preload)
+ *  3) Gowun Batang Bold    — 제목 강조 (필요 시 자동 다운로드)
+ *
+ * Pretendard 는 제거함 → 본문은 시스템 폰트 (Apple SD Gothic Neo 등)
+ * 예전 대비 약 2.3MB 절감
+ */
+
+/* ========== 고운바탕 (제목) ========== */
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/fonts/GowunBatang-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/fonts/GowunBatang-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ========== 마루 부리 (포인트 문구) ========== */
+@font-face {
+  font-family: "MaruBuri";
+  src: url("/fonts/MaruBuri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

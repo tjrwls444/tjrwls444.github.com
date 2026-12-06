@@ -1,1 +1,7 @@
-"use strict";export const shouldShowScrollTop=(o,r=280)=>Number(o)>=Number(r);
+/**
+ * @param {number} scrollY
+ * @param {number} [threshold=280]
+ * @returns {boolean}
+ */
+export const shouldShowScrollTop = (scrollY, threshold = 280) =>
+  Number(scrollY) >= Number(threshold);

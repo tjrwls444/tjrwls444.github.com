@@ -1,1 +1,3 @@
-"use strict";import{initWeddingApp as i}from"./app.js";i();
+import { initWeddingApp } from "./app.js";
+
+initWeddingApp();

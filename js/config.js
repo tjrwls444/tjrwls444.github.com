@@ -1,9 +1,244 @@
-"use strict";export const WEDDING_CONFIG={groom:{name:"\uAE40\uC11D\uC9C4",shortName:"\uC11D\uC9C4",role:"\uC2E0\uB791",parentsLabel:"\uAE40\u25CB\u25CB \xB7 \uC774\u25CB\u25CB\uC758 \uC7A5\uB0A8",bio:"\uC11C\uB85C\uC758 \uD558\uB8E8\uB97C \uB098\uB204\uBA70 \uD568\uAED8 \uAC78\uC5B4\uC628 \uC2DC\uAC04\uC774, \uC774\uC81C\uB294 \uD3C9\uC0DD\uC758 \uC57D\uC18D\uC774 \uB429\uB2C8\uB2E4. \uC55E\uC73C\uB85C\uC758 \uC21C\uAC04\uC744 \uC9C4\uC2EC\uC73C\uB85C \uC0B4\uC544\uAC00\uACA0\uC2B5\uB2C8\uB2E4.",image:"/images/couple/\uC9C4_4x5.jpg"},bride:{name:"\uC774\uC138\uD76C",shortName:"\uC138\uD76C",role:"\uC2E0\uBD80",parentsLabel:"\uC774\u25CB\u25CB \xB7 \uBC15\u25CB\u25CB\uC758 \uCC28\uB140",bio:"\uC6C3\uC74C\uC774 \uB9CE\uC740 \uC0AC\uB78C\uACFC \uB098\uB20C \uB0B4\uC77C\uC774 \uAE30\uB2E4\uB824\uC9D1\uB2C8\uB2E4. \uC18C\uC911\uD55C \uBD84\uB4E4 \uC55E\uC5D0\uC11C \uC0C8\uB85C\uC6B4 \uC2DC\uC791\uC744 \uC54C\uB9AC\uACE0 \uC2F6\uC2B5\uB2C8\uB2E4.",image:"/images/couple/4X5_\uC138\uD76C.jpg"},contacts:{groom:{title:"[\uC2E0\uB791\uCE21]",people:[{relation:"\uC2E0\uB791",name:"\uAE40\uC11D\uC9C4",phone:"010-0000-0001"},{relation:"\uC2E0\uB791 \uC544\uBC84\uB2D8",name:"\uAE40\u25CB\u25CB",phone:"010-0000-0002"},{relation:"\uC2E0\uB791 \uC5B4\uBA38\uB2D8",name:"\uC774\u25CB\u25CB",phone:"010-0000-0003"}]},bride:{title:"[\uC2E0\uBD80\uCE21]",people:[{relation:"\uC2E0\uBD80",name:"\uC774\uC138\uD76C",phone:"010-0000-0004"},{relation:"\uC2E0\uBD80 \uC544\uBC84\uB2D8",name:"\uC774\u25CB\u25CB",phone:"010-0000-0005"},{relation:"\uC2E0\uBD80 \uC5B4\uBA38\uB2D8",name:"\uBC15\u25CB\u25CB",phone:"010-0000-0006"}]}},ceremonyAt:"2027-01-24T14:00:00+09:00",venue:{name:"\uC11C\uC6B8 \u25CB\u25CB\uD638\uD154 \uADF8\uB79C\uB4DC\uBCFC\uB8F8",address:"\uC11C\uC6B8\uD2B9\uBCC4\uC2DC \uC911\uAD6C \u25CB\u25CB\uB85C 123",lat:37.48192,lng:126.79847,naverMapClientId:"",mapImage:"",naverMapUrl:"https://map.naver.com/p/entry/place/37537597",kakaoMapUrl:"https://map.kakao.com/",tmapUrl:"https://www.tmap.co.kr/"},transport:{bus:"\u25CB\u25CB\uBC88, \u25CB\u25CB\uBC88 \u2014 \u25CB\u25CB\uC815\uB958\uC7A5 \uD558\uCC28 \uD6C4 \uB3C4\uBCF4 5\uBD84",subway:"\u25CB\u25CB\uC5ED \u25CB\uBC88 \uCD9C\uAD6C \uB3C4\uBCF4 7\uBD84",car:'\uB0B4\uBE44\uAC8C\uC774\uC158: "\u25CB\u25CB\uD638\uD154" \uB610\uB294 \uC8FC\uC18C \uAC80\uC0C9',parking:"\uD638\uD154 \uC8FC\uCC28\uC7A5 \uC774\uC6A9 \xB7 \uC8FC\uCC28 \uC694\uC6D0\uC758 \uC548\uB0B4\uB97C \uBC1B\uC544\uC8FC\uC138\uC694"},heroTagline:"Forever begins today",introTagline:"\uC11C\uB85C\uC758 \uAC00\uC7A5 \uC88B\uC740 \uCE5C\uAD6C\uB85C, \uD3C9\uC0DD\uC744 \uD568\uAED8\uD558\uB824 \uD569\uB2C8\uB2E4.",heroImage:"/images/hero/wedding_arch_1080x1920.jpg",heroCaption:"We have shared countless smiles and dreams, and now we look forward to beginning this new journey as one. Your presence on this special day would mean the world to us.",greetingTitle:"\uC18C\uC911\uD55C \uB2F9\uC2E0\uC744 \uCD08\uB300\uD569\uB2C8\uB2E4",greeting:`\uC11C\uB85C\uAC00 \uB9C8\uC8FC \uBCF4\uBA70 \uB2E4\uC838\uC628 \uC0AC\uB791\uC744
-\uC774\uC81C \uD568\uAED8 \uD55C\uACF3\uC744 \uBC14\uB77C\uBCF4\uBA70 \uAC78\uC5B4\uAC00\uACE0\uC790 \uD569\uB2C8\uB2E4.
-
-\uC18C\uC911\uD55C \uBD84\uB4E4\uC744 \uBAA8\uC2DC\uACE0
-\uC800\uD76C\uC758 \uC2DC\uC791\uC744 \uC54C\uB824\uB4DC\uB9BD\uB2C8\uB2E4.`,quote:{text:`\uC0AC\uB791\uC740 \uC11C\uB85C\uB97C \uBC14\uB77C\uBCF4\uB294 \uAC83\uC774 \uC544\uB2C8\uB77C
-\uD568\uAED8 \uAC19\uC740 \uBC29\uD5A5\uC744 \uBC14\uB77C\uBCF4\uB294 \uAC83\uC785\uB2C8\uB2E4.`,source:"\uC0DD\uD14D\uC950\uD398\uB9AC"},parentsIntro:`\uC5B8\uC81C\uB098 \uD55C\uACB0\uAC19\uC740 \uC0AC\uB791\uC73C\uB85C \uC9C0\uCF1C\uBD10 \uC8FC\uC2DC\uACE0
-\uC544\uB08C\uC5C6\uC774 \uC751\uC6D0\uD574 \uC8FC\uC2E0 \uC591\uAC00 \uBD80\uBAA8\uB2D8\uC744 \uC18C\uAC1C\uD569\uB2C8\uB2E4.`,parents:{groom:{label:"\uC2E0\uB791 \uCE21",names:"\uAE40\u25CB\u25CB \u2665 \uC774\u25CB\u25CB"},bride:{label:"\uC2E0\uBD80 \uCE21",names:"\uC774\u25CB\u25CB \u2665 \uBC15\u25CB\u25CB"}},stories:[{title:"\uCC98\uC74C \uD568\uAED8\uD55C \uC5EC\uD589",body:"\uCC98\uC74C\uC73C\uB85C \uB5A0\uB09C \uC9E7\uC740 \uC5EC\uD589\uC5D0\uC11C \uB098\uB208 \uB300\uD654\uC640 \uD48D\uACBD\uC774 \uC544\uC9C1\uB3C4 \uC120\uBA85\uD569\uB2C8\uB2E4.",image:"/images/story/01.jpg"},{title:"\uC77C\uC0C1\uC758 \uC791\uC740 \uAE30\uC068",body:"\uD2B9\uBCC4\uD55C \uB0A0\uBCF4\uB2E4, \uD3C9\uBC94\uD55C \uD558\uB8E8\uB97C \uD568\uAED8 \uBCF4\uB0B4\uB294 \uC77C\uC774 \uB354 \uC18C\uC911\uD574\uC84C\uC2B5\uB2C8\uB2E4.",image:"/images/story/02.jpg"},{title:"\uC11C\uB85C\uB97C \uC120\uD0DD\uD55C \uC21C\uAC04",body:"\uD798\uB4E0 \uB0A0\uC5D0\uB3C4 \uACC1\uC5D0 \uC788\uC5B4 \uC8FC\uB294 \uC0AC\uB78C\uC774\uB77C\uB294 \uD655\uC2E0\uC774 \uACB0\uD63C\uC744 \uACB0\uC2EC\uD558\uAC8C \uD588\uC2B5\uB2C8\uB2E4.",image:"/images/story/03.jpg"}],interview:[{q:"\uACB0\uD63C\uC2DD\uC744 \uC55E\uB454 \uC18C\uAC10\uC740?",a:"\uC124\uB818\uC774 \uB354 \uD07D\uB2C8\uB2E4. \uC606\uC5D0 \uC788\uB294 \uC0AC\uB78C\uACFC \uD3C9\uC0DD\uC744 \uD568\uAED8\uD560 \uC218 \uC788\uC5B4 \uAC10\uC0AC\uD569\uB2C8\uB2E4."},{q:"\uACB0\uD63C\uC744 \uACB0\uC2EC\uD55C \uACC4\uAE30\uB294?",a:"\uC11C\uB85C\uB97C \uBBFF\uACE0 \uC758\uC9C0\uD560 \uC218 \uC788\uB2E4\uB294 \uB9C8\uC74C\uC774 \uC790\uC5F0\uC2A4\uB7FD\uAC8C \uC57D\uC18D\uC73C\uB85C \uC774\uC5B4\uC84C\uC2B5\uB2C8\uB2E4."}],gallery:[{thumb:"/images/gallery/thumbs/01.jpg",src:"/images/gallery/01_1600\xD71067.jpg"},{thumb:"/images/gallery/thumbs/02.jpg",src:"/images/gallery/02_1080\xD71440.jpg"},{thumb:"/images/gallery/thumbs/03.jpg",src:"/images/gallery/03.jpg"},{thumb:"/images/gallery/thumbs/04.jpg",src:"/images/gallery/04.jpg"},{thumb:"/images/gallery/thumbs/05.jpg",src:"/images/gallery/05.jpg"},{thumb:"/images/gallery/thumbs/06.jpg",src:"/images/gallery/06.jpg"},{thumb:"/images/gallery/thumbs/07.jpg",src:"/images/gallery/07.jpg"},{thumb:"/images/gallery/thumbs/08.jpg",src:"/images/gallery/08.jpg"}],galleryPreviewCount:6,videoUrl:"",liveUrl:"",accounts:{groom:[{relation:"\uC2E0\uB791",holder:"\uAE40\uC11D\uC9C4",bank:"\u25CB\u25CB\uC740\uD589",number:"000-000-000000",kakaoPayUrl:""},{relation:"\uC544\uBC84\uB2D8",holder:"\uAE40\u25CB\u25CB",bank:"\u25CB\u25CB\uC740\uD589",number:"111-111-111111"},{relation:"\uC5B4\uBA38\uB2D8",holder:"\uC774\u25CB\u25CB",bank:"\u25CB\u25CB\uC740\uD589",number:"222-222-222222"}],bride:[{relation:"\uC2E0\uBD80",holder:"\uC774\uC138\uD76C",bank:"\u25CB\u25CB\uC740\uD589",number:"333-333-333333",kakaoPayUrl:""},{relation:"\uC544\uBC84\uB2D8",holder:"\uC774\u25CB\u25CB",bank:"\u25CB\u25CB\uC740\uD589",number:"444-444-444444"},{relation:"\uC5B4\uBA38\uB2D8",holder:"\uBC15\u25CB\u25CB",bank:"\u25CB\u25CB\uC740\uD589",number:"555-555-555555"}]},infoTabs:[{id:"photo",label:"\uD3EC\uD1A0\uBD80\uC2A4",title:"\uD3EC\uD1A0\uBD80\uC2A4",body:"\uD3EC\uD1A0\uBD80\uC2A4\uAC00 \uB9C8\uB828\uB418\uC5B4 \uC788\uC73C\uB2C8 \uAE30\uB150\uC0AC\uC9C4\uC744 \uB0A8\uACA8 \uC8FC\uC138\uC694."},{id:"meal",label:"\uC2DD\uC0AC \uC548\uB0B4",title:"\uC2DD\uC0AC \uC548\uB0B4",body:"\uC608\uC2DD \uD6C4 \uC2DD\uAD8C\uC744 \uC9C0\uCC38\uD558\uC5EC \uC548\uB0B4\uB41C \uC5F0\uD68C\uC7A5\uC5D0\uC11C \uC2DD\uC0AC\uB97C \uC774\uC6A9\uD574 \uC8FC\uC138\uC694."},{id:"party",label:"\uD53C\uB85C\uC5F0 \uC548\uB0B4",title:"\uD53C\uB85C\uC5F0 \uC548\uB0B4",body:"\uAC00\uC871\xB7\uCE5C\uC9C0\uBD84\uB4E4\uC744 \uC704\uD55C \uD53C\uB85C\uC5F0\uC774 \uC608\uC815\uB418\uC5B4 \uC788\uC2B5\uB2C8\uB2E4."}],closing:`\uC791\uC740 \uC778\uC5F0\uC774 \uC800\uD76C\uB97C \uC5F0\uC778\uC73C\uB85C \uB9CC\uB4E4\uC5C8\uACE0
-\uC624\uB298, \uADF8 \uC778\uC5F0\uC73C\uB85C \uD558\uB098\uAC00 \uB429\uB2C8\uB2E4.
-\uC624\uC154\uC11C \uC9C0\uCF1C\uBD10 \uC8FC\uC2DC\uACE0 \uCD95\uD558\uD574 \uC8FC\uC2ED\uC2DC\uC624.`,share:{title:"\uC11D\uC9C4 \u2665 \uC138\uD76C \uACB0\uD63C\uD569\uB2C8\uB2E4",text:"\uC11C\uB85C\uC758 \uAC00\uC7A5 \uC88B\uC740 \uCE5C\uAD6C\uB85C, \uD3C9\uC0DD\uC744 \uD568\uAED8\uD558\uB824 \uD569\uB2C8\uB2E4."},bgmSrc:"/audio/bgm.mp3",sections:[{id:"cover",label:"\uCEE4\uBC84"},{id:"invite",label:"\uCD08\uB300"},{id:"quote",label:"\uC778\uC6A9"},{id:"couple",label:"\uC18C\uAC1C"},{id:"parents",label:"\uD63C\uC8FC"},{id:"story",label:"\uC774\uC57C\uAE30"},{id:"interview",label:"\uC778\uD130\uBDF0"},{id:"calendar",label:"\uC77C\uC815"},{id:"location",label:"\uC7A5\uC18C"},{id:"gallery",label:"\uAC24\uB7EC\uB9AC"},{id:"video",label:"\uC601\uC0C1"},{id:"live",label:"\uC0DD\uC911\uACC4"},{id:"account",label:"\uB9C8\uC74C"},{id:"info",label:"\uC548\uB0B4"},{id:"closing",label:"\uACF5\uC720"}]};
+/** @type {const} */
+export const WEDDING_CONFIG = {
+  groom: {
+    name: "김석진",
+    shortName: "석진",
+    role: "신랑",
+    parentsLabel: "김○○ · 이○○의 장남",
+    bio: "서로의 하루를 나누며 함께 걸어온 시간이, 이제는 평생의 약속이 됩니다. 앞으로의 순간을 진심으로 살아가겠습니다.",
+    image: "/images/couple/진_4x5.jpg",
+  },
+  bride: {
+    name: "이세희",
+    shortName: "세희",
+    role: "신부",
+    parentsLabel: "이○○ · 박○○의 차녀",
+    bio: "웃음이 많은 사람과 나눌 내일이 기다려집니다. 소중한 분들 앞에서 새로운 시작을 알리고 싶습니다.",
+    image: "/images/couple/4X5_세희.jpg",
+  },
+  /** 연락하기 모달 — phone은 나중에 실제 번호로 교체 */
+  contacts: {
+    groom: {
+      title: "[신랑측]",
+      people: [
+        { relation: "신랑", name: "김석진", phone: "010-0000-0001" },
+        { relation: "신랑 아버님", name: "김○○", phone: "010-0000-0002" },
+        { relation: "신랑 어머님", name: "이○○", phone: "010-0000-0003" },
+      ],
+    },
+    bride: {
+      title: "[신부측]",
+      people: [
+        { relation: "신부", name: "이세희", phone: "010-0000-0004" },
+        { relation: "신부 아버님", name: "이○○", phone: "010-0000-0005" },
+        { relation: "신부 어머님", name: "박○○", phone: "010-0000-0006" },
+      ],
+    },
+  },
+  ceremonyAt: "2027-01-24T14:00:00+09:00",
+  venue: {
+    name: "서울 ○○호텔 그랜드볼룸",
+    address: "서울특별시 중구 ○○로 123",
+    /** 지도 임베드용 위·경도 (네이버/카카오 장소 정보에서 확인) */
+    lat: 37.48192,
+    lng: 126.79847,
+    /**
+     * 네이버 Dynamic Map Client ID (ncpKeyId)
+     * - 비우면 public/js/secrets.js 의 NAVER_MAP_CLIENT_ID 를 사용
+     * - secrets.js 가 없으면 정적 지도로 폴백
+     */
+    naverMapClientId: "",
+    /** 있으면 네이버 API 대신 이 이미지를 지도로 표시 */
+    mapImage: "",
+    naverMapUrl: "https://map.naver.com/p/entry/place/37537597",
+    kakaoMapUrl: "https://map.kakao.com/",
+    tmapUrl: "https://www.tmap.co.kr/",
+  },
+  transport: {
+    bus: "○○번, ○○번 — ○○정류장 하차 후 도보 5분",
+    subway: "○○역 ○번 출구 도보 7분",
+    car: '내비게이션: "○○호텔" 또는 주소 검색',
+    parking: "호텔 주차장 이용 · 주차 요원의 안내를 받아주세요",
+  },
+  heroTagline: "Forever begins today",
+  /** 첫 로드(인트로) — 이름 아래 문구 (aria / 폴백 텍스트) */
+  introTagline: "서로의 가장 좋은 친구로,\n평생을 함께하려 합니다.",
+  /** MaruBuri 글리프 SVG (`npm run generate:intro-svg` 로 재생성) */
+  introTaglineSvg: "/images/intro-tagline.svg",
+  /** 커버 배경 사진 — 이 경로에 파일만 넣으면 첫 화면에 표시됩니다 */
+  heroImage: "/images/hero/wedding_arch_1080x1920.jpg",
+  heroCaption:
+    "We have shared countless smiles and dreams, and now we look forward to beginning this new journey as one. Your presence on this special day would mean the world to us.",
+  greetingTitle: "소중한 당신을 초대합니다",
+  greeting:
+    "서로가 마주 보며 다져온 사랑을\n이제 함께 한곳을 바라보며 걸어가고자 합니다.\n\n소중한 분들을 모시고\n저희의 시작을 알려드립니다.",
+  quote: {
+    text: "사랑은 서로를 바라보는 것이 아니라\n함께 같은 방향을 바라보는 것입니다.",
+    source: "생텍쥐페리",
+  },
+  parentsIntro:
+    "언제나 한결같은 사랑으로 지켜봐 주시고\n아낌없이 응원해 주신 양가 부모님을 소개합니다.",
+  parents: {
+    groom: { label: "신랑 측", names: "김○○ ♥ 이○○" },
+    bride: { label: "신부 측", names: "이○○ ♥ 박○○" },
+  },
+  stories: [
+    {
+      title: "처음 함께한 여행",
+      body: "처음으로 떠난 짧은 여행에서 나눈 대화와 풍경이 아직도 선명합니다.",
+      image: "/images/story/01.jpg",
+    },
+    {
+      title: "일상의 작은 기쁨",
+      body: "특별한 날보다, 평범한 하루를 함께 보내는 일이 더 소중해졌습니다.",
+      image: "/images/story/02.jpg",
+    },
+    {
+      title: "서로를 선택한 순간",
+      body: "힘든 날에도 곁에 있어 주는 사람이라는 확신이 결혼을 결심하게 했습니다.",
+      image: "/images/story/03.jpg",
+    },
+  ],
+  interview: [
+    {
+      q: "결혼식을 앞둔 소감은?",
+      a: "설렘이 더 큽니다. 옆에 있는 사람과 평생을 함께할 수 있어 감사합니다.",
+    },
+    {
+      q: "결혼을 결심한 계기는?",
+      a: "서로를 믿고 의지할 수 있다는 마음이 자연스럽게 약속으로 이어졌습니다.",
+    },
+  ],
+  /**
+   * 갤러리 — thumb(목록) / src(라이트박스 원본)
+   * - 첫 로드는 thumb만 받음 → 클릭 시 src 로드
+   * - 권장: thumb 480×480 · 40~80KB / src 긴 변 1400~1600 · 200~400KB
+   */
+  gallery: [
+    { thumb: "/images/gallery/thumbs/01.jpg", src: "/images/gallery/01.jpg" },
+    { thumb: "/images/gallery/thumbs/02.jpg", src: "/images/gallery/02.jpg" },
+    { thumb: "/images/gallery/thumbs/03.jpg", src: "/images/gallery/03.jpg" },
+    { thumb: "/images/gallery/thumbs/04.jpg", src: "/images/gallery/04.jpg" },
+    { thumb: "/images/gallery/thumbs/05.jpg", src: "/images/gallery/05.jpg" },
+    { thumb: "/images/gallery/thumbs/06.jpg", src: "/images/gallery/06.jpg" },
+    { thumb: "/images/gallery/thumbs/07.jpg", src: "/images/gallery/07.jpg" },
+    { thumb: "/images/gallery/thumbs/08.jpg", src: "/images/gallery/08.jpg" },
+    { thumb: "/images/gallery/thumbs/09.jpg", src: "/images/gallery/09.jpg" },
+    { thumb: "/images/gallery/thumbs/10.jpg", src: "/images/gallery/10.jpg" },
+    { thumb: "/images/gallery/thumbs/11.jpg", src: "/images/gallery/11.jpg" },
+    { thumb: "/images/gallery/thumbs/12.jpg", src: "/images/gallery/12.jpg" },
+    { thumb: "/images/gallery/thumbs/13.jpg", src: "/images/gallery/13.jpg" },
+    { thumb: "/images/gallery/thumbs/14.jpg", src: "/images/gallery/14.jpg" },
+    { thumb: "/images/gallery/thumbs/15.jpg", src: "/images/gallery/15.jpg" },
+    { thumb: "/images/gallery/thumbs/16.jpg", src: "/images/gallery/16.jpg" },
+    { thumb: "/images/gallery/thumbs/17.jpg", src: "/images/gallery/17.jpg" },
+    { thumb: "/images/gallery/thumbs/18.jpg", src: "/images/gallery/18.jpg" },
+    { thumb: "/images/gallery/thumbs/19.jpg", src: "/images/gallery/19.jpg" },
+    { thumb: "/images/gallery/thumbs/20.jpg", src: "/images/gallery/20.jpg" },
+    { thumb: "/images/gallery/thumbs/21.jpg", src: "/images/gallery/21.jpg" },
+    { thumb: "/images/gallery/thumbs/22.jpg", src: "/images/gallery/22.jpg" },
+    { thumb: "/images/gallery/thumbs/23.jpg", src: "/images/gallery/23.jpg" },
+    { thumb: "/images/gallery/thumbs/24.jpg", src: "/images/gallery/24.jpg" },
+    { thumb: "/images/gallery/thumbs/25.jpg", src: "/images/gallery/25.jpg" },
+    { thumb: "/images/gallery/thumbs/26.jpg", src: "/images/gallery/26.jpg" },
+    { thumb: "/images/gallery/thumbs/27.jpg", src: "/images/gallery/27.png" },
+    { thumb: "/images/gallery/thumbs/28.jpg", src: "/images/gallery/28.jpg" },
+    { thumb: "/images/gallery/thumbs/29.jpg", src: "/images/gallery/29.jpg" },
+  ],
+  galleryPreviewCount: 6,
+  videoUrl: "",
+  liveUrl: "",
+  accounts: {
+    groom: [
+      {
+        relation: "신랑",
+        holder: "김석진",
+        bank: "○○은행",
+        number: "000-000-000000",
+        /** 카카오페이 코드송금 링크 (없으면 버튼 숨김) — https://qr.kakaopay.com/... */
+        kakaoPayUrl: "",
+      },
+      {
+        relation: "아버님",
+        holder: "김○○",
+        bank: "○○은행",
+        number: "111-111-111111",
+      },
+      {
+        relation: "어머님",
+        holder: "이○○",
+        bank: "○○은행",
+        number: "222-222-222222",
+      },
+    ],
+    bride: [
+      {
+        relation: "신부",
+        holder: "이세희",
+        bank: "○○은행",
+        number: "333-333-333333",
+        kakaoPayUrl: "",
+      },
+      {
+        relation: "아버님",
+        holder: "이○○",
+        bank: "○○은행",
+        number: "444-444-444444",
+      },
+      {
+        relation: "어머님",
+        holder: "박○○",
+        bank: "○○은행",
+        number: "555-555-555555",
+      },
+    ],
+  },
+  infoTabs: [
+    {
+      id: "photo",
+      label: "포토부스",
+      title: "포토부스",
+      body: "포토부스가 마련되어 있으니 기념사진을 남겨 주세요.",
+    },
+    {
+      id: "meal",
+      label: "식사 안내",
+      title: "식사 안내",
+      body: "예식 후 식권을 지참하여 안내된 연회장에서 식사를 이용해 주세요.",
+    },
+    {
+      id: "party",
+      label: "피로연 안내",
+      title: "피로연 안내",
+      body: "가족·친지분들을 위한 피로연이 예정되어 있습니다.",
+    },
+  ],
+  closing:
+    "작은 인연이 저희를 연인으로 만들었고\n오늘, 그 인연으로 하나가 됩니다.\n오셔서 지켜봐 주시고 축하해 주십시오.",
+  /**
+   * Web Share API용 (기기 공유 시트)
+   * 카카오톡 링크 미리보기(썸네일/설명)는 index.html 의 og:* 메타를 수정하세요.
+   */
+  share: {
+    title: "석진 ♥ 세희 결혼합니다",
+    text: "서로의 가장 좋은 친구로, 평생을 함께하려 합니다.",
+  },
+  bgmSrc: "/audio/bgm.mp3",
+  sections: [
+    { id: "cover", label: "커버" },
+    { id: "invite", label: "초대" },
+    { id: "quote", label: "인용" },
+    { id: "couple", label: "소개" },
+    { id: "parents", label: "혼주" },
+    { id: "story", label: "이야기" },
+    { id: "interview", label: "인터뷰" },
+    { id: "calendar", label: "일정" },
+    { id: "location", label: "장소" },
+    { id: "gallery", label: "갤러리" },
+    { id: "video", label: "영상" },
+    { id: "live", label: "생중계" },
+    { id: "account", label: "마음" },
+    { id: "info", label: "안내" },
+    { id: "closing", label: "공유" },
+  ],
+};
