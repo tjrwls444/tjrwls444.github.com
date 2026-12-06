@@ -1,0 +1,1 @@
+"use strict";export const copyText=async(e,o={})=>{const r=String(e??"").trim();if(!r)return{ok:!1,error:"INVALID_TEXT"};const t=o.clipboard??globalThis.navigator?.clipboard;if(!t?.writeText)return{ok:!1,error:"COPY_FAILED"};try{return await t.writeText(r),{ok:!0,value:r}}catch{return{ok:!1,error:"COPY_FAILED"}}};
